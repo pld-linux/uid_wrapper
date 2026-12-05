@@ -1,14 +1,14 @@
 Summary:	UID wrapper library
 Summary(pl.UTF-8):	Biblioteka obudowująca UID
 Name:		uid_wrapper
-Version:	1.3.1
+Version:	1.3.2
 Release:	1
 License:	GPL v3+
 Group:		Libraries
 Source0:	https://www.samba.org/ftp/cwrap/%{name}-%{version}.tar.gz
-# Source0-md5:	8a32640975d751878fee6182bdeb3b41
+# Source0-md5:	7057c8a72c54dd3d4ccc807bd975b65b
 URL:		https://cwrap.org/uid_wrapper.html
-BuildRequires:	cmake >= 3.5.0
+BuildRequires:	cmake >= 3.10.0
 BuildRequires:	rpmbuild(macros) >= 1.605
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
@@ -51,9 +51,9 @@ rm -rf $RPM_BUILD_ROOT
 %files
 %defattr(644,root,root,755)
 %doc AUTHORS CHANGELOG README.md TODO
-%attr(755,root,root) %{_libdir}/libuid_wrapper.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libuid_wrapper.so.0
-%attr(755,root,root) %{_libdir}/libuid_wrapper.so
+%{_libdir}/libuid_wrapper.so.*.*.*
+%ghost %{_libdir}/libuid_wrapper.so.0
+%{_libdir}/libuid_wrapper.so
 %{_pkgconfigdir}/uid_wrapper.pc
 %{_libdir}/cmake/uid_wrapper
 %{_mandir}/man1/uid_wrapper.1*
